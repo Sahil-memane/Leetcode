@@ -1,18 +1,18 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> mp;
+        unordered_map<int, int> ump;
 
         for(int i=0;i<nums.size();i++) {
             int need = target - nums[i];
 
             // check if exists in map
-            if(mp.count(need)) {
-                return {mp[need],i};
+            if(ump.count(need)) {
+                return {ump[need],i};
             }
 
             // if not exists then add
-            mp[nums[i]] = i;
+            ump[nums[i]] = i;
         }
         return {};
     }
