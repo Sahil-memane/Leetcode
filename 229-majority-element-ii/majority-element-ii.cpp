@@ -20,6 +20,9 @@ public:
 
         // return ans;
 
+// ----------------------------------------
+        // Optimal : O(n)
+
         int count1 = 0, count2 = 0;
         int ele1 = INT_MIN, ele2 = INT_MIN;
         int n = nums.size();
