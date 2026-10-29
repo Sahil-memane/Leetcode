@@ -1,20 +1,22 @@
 class Solution {
 public:
+    // TC : O(n)
     int maxProduct(vector<int>& nums) {
-        int ans = INT_MIN, maxProd = INT_MIN;
+        
         int n = nums.size();
-
-        if(n == 1)
-            return nums[0];
+        int pref = 1, suff = 1;
+        int ans = INT_MIN;
 
         for(int i=0;i<n;i++) {
-            int currProd = 1;
-            for(int j=i;j<n;j++) {
-                currProd *= nums[j];
-                maxProd = max(maxProd, currProd);
-            }
+            if(pref == 0) pref = 1;
+            if(suff == 0) suff = 1;
+
+            pref = pref * nums[i];
+            suff = suff * nums[n-i-1];
+            ans = max(ans, max(pref, suff));
         }
-        ans = max(ans, maxProd);
+
         return ans;
+
     }
 };
