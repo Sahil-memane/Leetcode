@@ -16,6 +16,7 @@ public:
 
         // return {};
 
+        // Optimal : Hashing O(n)
         unordered_map<int, int> ump;
 
         for(int i=0;i<nums.size();i++) {
