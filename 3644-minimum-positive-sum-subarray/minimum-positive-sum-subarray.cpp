@@ -2,26 +2,27 @@
 class Solution {
 public:
     int minimumSumSubarray(vector<int>& nums, int l, int r) {
-
-        int minSum = INT_MAX;
         int n = nums.size();
+        int ans = INT_MAX;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
+            int sum = 0;
 
-            for(int j = l; j <= r && i + j <= n; j++) {
+            for (int j = i; j < n; j++) {
+                sum += nums[j];
 
-                int sum = 0;
+                int len = j - i + 1;
 
-                for(int k = 0; k < j; k++) {
-                    sum += nums[i + k];
+                if (len >= l && len <= r && sum > 0) {
+                    ans = min(ans, sum);
                 }
 
-                if(sum > 0) {
-                    minSum = min(sum, minSum);
+                if (len >= r) {
+                    break;
                 }
             }
         }
 
-        return minSum == INT_MAX ? -1 : minSum;
+        return ans == INT_MAX ? -1 : ans;
     }
 };
