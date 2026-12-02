@@ -1,59 +1,37 @@
-
 class Solution {
 public:
     vector<vector<int>> fourSum(vector<int>& nums, int target) {
-
-        vector<vector<int>> ans;
         int n = nums.size();
+        vector<vector<int>> ans;
 
         sort(nums.begin(), nums.end());
 
-        for (int i = 0; i < n - 3; i++) {
+        for(int i=0;i<n;i++) {
+            if(i>0 && nums[i] == nums[i-1]) continue;
 
-            // Skip duplicates
-            if (i > 0 && nums[i] == nums[i - 1])
-                continue;
+            for(int j=i+1;j<n;j++) {
+                if(j > i+1 && nums[j] == nums[j-1]) continue;
+                int k = j+1, l = n-1;
 
-            for (int j = i + 1; j < n - 2; j++) {
+                while(k < l) {
+                    long long sum = nums[i];
+                    sum += nums[j];
+                    sum += nums[k];
+                    sum += nums[l];
 
-                // Skip duplicates
-                if (j > i + 1 && nums[j] == nums[j - 1])
-                    continue;
+                    long long fourth = target - sum;
 
-                int left = j + 1;
-                int right = n - 1;
+                    if(sum < target) {
+                        k++;
+                    } else if(sum > target) {
+                        l--;
+                    } else {
+                        vector<int> temp = {nums[i], nums[j], nums[k], nums[l]};
+                        ans.push_back(temp);
+                        k++; l--;
 
-                while (left < right) {
-
-                    long long sum = (long long)nums[i] +
-                                    nums[j] + nums[left] + nums[right];
-
-                    if (sum == target) {
-
-                        ans.push_back({
-                            nums[i], nums[j],
-                            nums[left], nums[right]
-                        });
-
-                        left++;
-                        right--;
-
-                        // Skip duplicates
-                        while (left < right &&
-                               nums[left] == nums[left - 1])
-                            left++;
-
-                        while (left < right &&
-                               nums[right] == nums[right + 1])
-                            right--;
-                    }
-
-                    else if (sum < target) {
-                        left++;
-                    }
-
-                    else {
-                        right--;
+                        while(k < l && nums[k] == nums[k-1]) k++;
+                        while(k < l && nums[l] == nums[l+1]) l--;
                     }
                 }
             }
@@ -61,4 +39,36 @@ public:
 
         return ans;
     }
+
+    // // Better Soln: 
+    // // TC: O(n^3) * log(m) ; where, m: no of elements in set
+    // // SC: O(n) + O(quads)*2 
+    // //      where, O(n): hset
+    // //             O(quads)*2 for st and ans.
+    // vector<vector<int>> fourSum(vector<int>& nums, int target) {
+    //     int n = nums.size();
+    //     set<vector<int>> st;
+
+    //     for(int i=0;i<n;i++) {
+    //         for(int j=i+1;j<n;j++) {
+
+    //             set<long long> hset;
+    //             for(int k=j+1;k<n;k++) {
+    //                 long long sum = nums[i] + nums[j];
+    //                 sum += nums[k];
+    //                 long long fourth = target - sum;
+
+    //                 if(hset.find(fourth) != hset.end()) {
+    //                     vector<int> temp = {nums[i], nums[j], nums[k], (int)fourth };
+    //                     sort(temp.begin(), temp.end());
+    //                     st.insert(temp);
+    //                 }
+    //                 hset.insert(nums[k]);
+    //             }
+    //         }
+    //     }
+
+    //     vector<vector<int>> ans(st.begin(), st.end());
+    //     return ans;
+    // }
 };
