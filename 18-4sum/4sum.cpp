@@ -1,6 +1,11 @@
 class Solution {
 public:
     vector<vector<int>> fourSum(vector<int>& nums, int target) {
+
+        // Optimal : using Sorting + two pointers
+        // TC = O(n^3) + O(nlogn) - for sorting
+        // SC = O(no. of quadruplets)
+
         int n = nums.size();
         vector<vector<int>> ans;
 
@@ -18,8 +23,6 @@ public:
                     sum += nums[j];
                     sum += nums[k];
                     sum += nums[l];
-
-                    long long fourth = target - sum;
 
                     if(sum < target) {
                         k++;
