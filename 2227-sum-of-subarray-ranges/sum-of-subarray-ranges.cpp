@@ -5,8 +5,8 @@ public:
         int n = nums.size();
 
         for(int i=0;i<n;i++) {
-            int large = INT_MIN, small = INT_MAX;
-            for(int j=i;j<n;j++) {
+            int large = nums[i], small = nums[i];
+            for(int j=i+1;j<n;j++) {
                 large = max(large, nums[j]);
                 small = min(small, nums[j]);
                 sum += (large - small);
