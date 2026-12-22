@@ -9,6 +9,8 @@ public:
             mp[ch]++;
         }
 
+        if(mp.size() <= k) return 0;
+        
         vector<int> freq;
 
         for(auto &it: mp) {
