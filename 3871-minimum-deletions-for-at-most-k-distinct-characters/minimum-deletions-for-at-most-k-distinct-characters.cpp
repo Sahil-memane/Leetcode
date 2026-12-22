@@ -2,6 +2,10 @@ class Solution {
 public:
     int minDeletion(string s, int k) {
         
+        // TC = O(n + mlogm) 
+        // where: n: string length
+        //        m: no of distinct chars / mp length
+        // SC = O(m)
         unordered_map<char, int> mp;
         int minDel = 0;
 
@@ -10,7 +14,7 @@ public:
         }
 
         if(mp.size() <= k) return 0;
-        
+
         vector<int> freq;
 
         for(auto &it: mp) {
