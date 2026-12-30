@@ -4,6 +4,7 @@ public:
         int n = cardPoints.size();
         int lSum = 0, rSum = 0;
 
+        // TC = O(n)
         // Pick first k cards
         for (int i = 0; i < k; i++) {
             lSum += cardPoints[i];
