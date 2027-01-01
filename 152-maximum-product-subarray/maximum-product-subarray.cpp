@@ -1,6 +1,7 @@
 class Solution {
 public:
-    // TC : O(n)
+    // Using Prefix-Suffix Approach, TC : O(n)
+    
     int maxProduct(vector<int>& nums) {
         
         int n = nums.size();
